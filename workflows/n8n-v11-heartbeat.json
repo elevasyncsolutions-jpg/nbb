@@ -1,0 +1,13 @@
+{
+  "name": "Solana Dream Engine V11 Heartbeat",
+  "nodes": [
+    {"parameters":{"rule":{"interval":[{"field":"minutes","minutesInterval":5}]}},"id":"Schedule","name":"Every 5 minutes","type":"n8n-nodes-base.scheduleTrigger","typeVersion":1.2,"position":[0,0]},
+    {"parameters":{"url":"={{$env.RAILWAY_APP_URL + '/api/status'}}","sendHeaders":true,"headerParameters":{"parameters":[{"name":"x-app-password","value":"={{$env.APP_PASSWORD}}"}]},"options":{}},"id":"Status","name":"Status","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[240,0]},
+    {"parameters":{"method":"POST","url":"={{$env.RAILWAY_APP_URL + '/api/start'}}","sendHeaders":true,"headerParameters":{"parameters":[{"name":"x-app-password","value":"={{$env.APP_PASSWORD}}"}]},"options":{}},"id":"Start","name":"Start Engine","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[480,-100]},
+    {"parameters":{"method":"POST","url":"={{$env.RAILWAY_APP_URL + '/api/scan'}}","sendHeaders":true,"headerParameters":{"parameters":[{"name":"x-app-password","value":"={{$env.APP_PASSWORD}}"}]},"options":{}},"id":"Scan","name":"Force Scan","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[480,100]},
+    {"parameters":{"method":"POST","url":"={{$env.RAILWAY_APP_URL + '/api/poll-wallets'}}","sendHeaders":true,"headerParameters":{"parameters":[{"name":"x-app-password","value":"={{$env.APP_PASSWORD}}"}]},"options":{}},"id":"Poll","name":"Poll Wallets","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[720,100]}
+  ],
+  "connections": {"Every 5 minutes":{"main":[[{"node":"Status","type":"main","index":0}]]},"Status":{"main":[[{"node":"Start Engine","type":"main","index":0},{"node":"Force Scan","type":"main","index":0}]]},"Force Scan":{"main":[[{"node":"Poll Wallets","type":"main","index":0}]]}},
+  "active": false,
+  "settings": {}
+}
